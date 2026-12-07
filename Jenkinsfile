@@ -7,10 +7,10 @@ node {
     }
 
     stage('Construcción') {
-      myGradleContainer.inside("-v ${env.HOME}/.gradle:/home/gradle/.gradle") {
-        sh 'cd complete && /opt/gradle/bin/gradle build'
+      myGradleContainer.inside("-v gradle-cache:/home/gradle/.gradle") {
+          sh 'cd complete && /opt/gradle/bin/gradle build'
+          } 
       }
-    }
 
     stage('Sonar Scanner') {
       def sonarqubeScannerHome = tool name: 'sonar', type: 'hudson.plugins.sonar.SonarRunnerInstallation'
